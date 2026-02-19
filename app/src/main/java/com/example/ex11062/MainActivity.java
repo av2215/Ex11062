@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,12 +16,14 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
     private Costume costumes[];
     private Spinner spinner;
     private CustAdapt adapter;
+    private TextView tv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         spinner = findViewById(R.id.spinner);
+        tv = findViewById(R.id.textView);
         spinner.setOnItemSelectedListener(this);
         costumes = new Costume[8];
         costumes[0] = new Costume(0,"chose:","",0,"");
@@ -37,7 +40,14 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
 
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-
+        if (i!=0)
+        {
+            tv.setText("Accessories: "+costumes[i].getAccessories());
+        }
+        else
+        {
+            tv.setText("");
+        }
     }
 
     @Override
